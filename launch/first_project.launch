@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<launch>
+    <param name="/easymile_ez10_wheelbase" value="2.8"/>
+    <param name="/starting_x" value="0"/>
+    <param name="/starting_y" value="0"/>
+    <param name="/starting_th" value="0"/>
+
+    <!-- Start the bag file -->
+    <arg name="bag_name" default="first"/>
+    <param name="/use_sim_time" value="true"/>
+    <node
+        pkg="rosbag"
+        type="play"
+        name="robot_bag_replay"
+        output="screen"
+        args="--clock $(find first_project)/bags/$(arg bag_name).bag"
+    />
+
+    <node pkg="first_project" type="odom_node" name="odom_node"/>
+
+    <!-- Initialize the visualizer -->
+    <arg name="model" default="$(find first_project)/urdf/easymile_ez10.urdf"/>
+    <param name="robot_description" command="$(find xacro)/xacro $(arg model)"/>
+
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find first_project)/rviz/first_project.rviz" required="true"/>
+
+</launch>

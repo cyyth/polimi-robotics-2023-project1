@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<robot name = "easymile_ez10_simple">
+
+    <material name = "white">
+        <color rgba = "0.96 0.96 0.96 1"/>
+    </material>
+
+    <material name = "black">
+        <color rgba = "0.2 0.2 0.2 1"/>
+    </material>
+
+    <link name = "base_link"/>
+    <link name = "sick_front_right"/>
+    <link name = "sick_front_left"/>
+    <link name = "sick_rear_right"/>
+    <link name = "sick_rear_left"/>
+
+    <link name = "chassis">
+        <visual>
+            <geometry>
+                <box size="3.930 2.0 2.586"/>
+            </geometry>
+            <origin rpy = "0 0 0" xyz = "0 0 1.293"/>
+            <material name = "white"/>
+        </visual>
+    </link>
+
+    <link name = "wheel_rear_left">
+        <visual>
+            <geometry>
+                <cylinder length = "0.2" radius = "0.214"/>
+            </geometry>
+            <origin rpy = "1.5707 0 0" xyz = "0 0 0"/>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <link name = "wheel_rear_right">
+        <visual>
+            <geometry>
+                <cylinder length = "0.2" radius = "0.214"/>
+            </geometry>
+            <origin rpy = "1.5707 0 0" xyz = "0 0 0"/>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <link name = "wheel_front_left">
+        <visual>
+            <geometry>
+                <cylinder length = "0.2" radius = "0.214"/>
+            </geometry>
+            <origin rpy = "1.5707 0 0" xyz = "0 0 0"/>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <link name = "wheel_front_right">
+        <visual>
+            <geometry>
+                <cylinder length = "0.2" radius = "0.214"/>
+            </geometry>
+            <origin rpy = "1.5707 0 0" xyz = "0 0 0"/>
+            <material name = "black"/>
+        </visual>
+    </link>
+
+    <joint name="base_link_to_chassis" type = "fixed">
+        <parent link = "base_link"/>
+        <child link = "chassis"/>
+        <origin xyz = "1.4  0 0.214"/>
+    </joint>
+
+    <joint name="base_link_to_wheel_rear_left" type = "fixed">
+        <parent link = "base_link"/>
+        <child link = "wheel_rear_left"/>
+        <origin xyz = "0 1 0.214"/>
+    </joint>
+
+    <joint name="base_link_to_wheel_rear_right" type = "fixed">
+        <parent link = "base_link"/>
+        <child link = "wheel_rear_right"/>
+        <origin xyz = "0 -1 0.214"/>
+    </joint>
+
+    <joint name="base_link_to_wheel_front_left" type = "fixed">
+        <parent link = "base_link"/>
+        <child link = "wheel_front_left"/>
+        <origin xyz = "2.8 1 0.214"/>
+    </joint>
+
+    <joint name="base_link_to_wheel_front_right" type = "fixed">
+        <parent link = "base_link"/>
+        <child link = "wheel_front_right"/>
+        <origin xyz = "2.8 -1 0.214"/>
+    </joint>
+
+    <joint name="chassis_to_sick_front_left" type = "fixed">
+        <parent link = "chassis"/>
+        <child link = "sick_front_left"/>
+        <origin xyz = "1.85 0.93 0" rpy = "3.1416 0 0.81"/>
+    </joint>
+
+    <joint name="chassis_to_sick_front_right" type = "fixed">
+        <parent link = "chassis"/>
+        <child link = "sick_front_right"/>
+        <origin xyz = "1.85 -0.93 0" rpy = "3.1416 0 -0.76"/>
+    </joint>
+
+    <joint name="chassis_to_sick_rear_left" type = "fixed">
+        <parent link = "chassis"/>
+        <child link = "sick_rear_left"/>
+        <origin xyz = "-1.85 0.93 0" rpy = "3.1416 0 2.38"/>
+    </joint>
+
+    <joint name="chassis_to_sick_rear_right" type = "fixed">
+        <parent link = "chassis"/>
+        <child link = "sick_rear_right"/>
+        <origin xyz = "-1.7 -0.8 0" rpy = "3.1416 0 -2.30"/>
+    </joint>
+
+</robot>

@@ -1,0 +1,10 @@
+Automatically generated report
+
+Group members:
+chuangyanyong, thanapong, id:10875455
+
+Code test:
+1.Package succesfully compiled
+2.Publisher started succesfully
+3.Bag started succesfully
+4.Publisher is publishing data
